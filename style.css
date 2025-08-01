@@ -1,0 +1,458 @@
+/* Importar fuentes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+
+/* Variables de Colores */
+:root {
+    --primary-black: #0F0F0F; /* Negro profundo */
+    --primary-purple: #8A2BE2; /* Morado eléctrico (Blue Violet) */
+    --secondary-grey: #333333; /* Gris oscuro para texto secundario */
+    --accent-blue: #00BFFF; /* Azul vibrante (Deep Sky Blue) */
+    --accent-pink: #FF69B4; /* Rosa cálido (Hot Pink) */
+    --text-light: #F0F0F0; /* Texto claro */
+    --text-dark: #1A1A1A; /* Texto oscuro */
+}
+
+/* Estilos Generales */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: var(--primary-black);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-purple);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.8em;
+}
+
+h2 {
+    font-size: 2.2em;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-blue);
+    border-radius: 2px;
+}
+
+a {
+    color: var(--accent-pink);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-blue);
+}
+
+.button {
+    display: inline-block;
+    background-color: var(--primary-purple);
+    color: var(--text-light);
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.button:hover {
+    background-color: #6A1AAB; /* Un morado ligeramente más oscuro */
+    transform: translateY(-2px);
+}
+
+/* Header */
+header {
+    background-color: var(--secondary-grey);
+    padding: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 30px;
+}
+
+header nav ul li a {
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+header nav ul li a:hover {
+    color: var(--accent-pink);
+}
+
+/* Hero Section */
+.hero {
+    /* IMPORTANTE: Reemplaza 'URL_DE_TU_IMAGEN_DE_FONDO.jpg' con la ruta de tu imagen real */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('mesa-de-mezclas-para-principiantes.jpg') no-repeat center center/cover;
+    text-align: center;
+    padding: 120px 0;
+    color: var(--text-light);
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero .container {
+    padding: 0 20px;
+}
+
+.hero h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+    color: var(--primary-purple);
+}
+
+.hero p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Secciones de Artistas */
+.artist-section {
+    padding: 80px 0;
+    background-color: var(--primary-black);
+}
+
+/* Barra de búsqueda */
+.search-bar-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+}
+
+#searchInput {
+    padding: 12px 20px;
+    border: 2px solid var(--primary-purple);
+    border-radius: 5px;
+    background-color: var(--secondary-grey);
+    color: var(--text-light);
+    font-size: 1.1em;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box; /* Incluye padding y border en el ancho */
+}
+
+#searchInput::placeholder {
+    color: rgba(240, 240, 240, 0.7);
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.3);
+}
+
+.no-results-message {
+    font-size: 1.5em;
+    color: var(--accent-pink);
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+.vinyl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+    justify-content: center; /* Centra las tarjetas si no llenan la fila */
+}
+
+.vinyl-card {
+    background-color: var(--secondary-grey);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(138, 43, 226, 0.3); /* Borde sutil morado */
+    display: flex; /* Para organizar mejor los elementos internos */
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer; /* Indica que la tarjeta es clickeable */
+}
+
+.vinyl-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.vinyl-card img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--accent-pink); /* Borde rosa para las imágenes */
+}
+
+.vinyl-card h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.vinyl-card p {
+    font-size: 1em;
+    color: var(--text-light);
+    margin: 5px 0;
+}
+
+.vinyl-card .price {
+    font-size: 1.4em;
+    color: var(--accent-blue);
+    font-weight: 700;
+    margin: 15px 0 20px 0;
+}
+
+.vinyl-card .add-to-cart,
+.vinyl-card .generate-description-btn { /* Estilos para ambos botones */
+    background-color: var(--primary-purple);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 10px; /* Espacio entre botones */
+    width: 90%; /* Ocupa casi todo el ancho de la tarjeta */
+    max-width: 200px; /* Máximo ancho para que no sean demasiado grandes */
+}
+
+.vinyl-card .add-to-cart:hover,
+.vinyl-card .generate-description-btn:hover {
+    background-color: var(--accent-pink);
+    transform: translateY(-2px);
+}
+
+/* Estilos para la descripción generada */
+.description-output {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--primary-black); /* Fondo oscuro para la descripción */
+    border: 1px solid var(--accent-blue); /* Borde azul para destacar */
+    border-radius: 8px;
+    font-size: 0.95em;
+    color: var(--text-light);
+    text-align: left;
+    display: none; /* Oculto por defecto, se muestra con JS */
+    min-height: 50px; /* Para evitar saltos de diseño al cargar */
+    display: flex; /* Usar flexbox para centrar el texto de carga */
+    align-items: center;
+    justify-content: center;
+}
+
+.description-output p {
+    margin: 0; /* Eliminar margen predeterminado del párrafo dentro */
+    color: var(--text-light);
+}
+
+.description-output .loading-message {
+    color: var(--accent-blue); /* Color para el mensaje de carga */
+    font-style: italic;
+}
+
+.description-output .error-message {
+    color: #e74c3c; /* Rojo para mensajes de error */
+    font-weight: bold;
+}
+
+
+/* Contacto Section */
+.contact-section {
+    background-color: var(--secondary-grey);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.contact-section p {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    font-size: 1.1em;
+    color: var(--text-light);
+}
+
+.contact-section form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-section input,
+.contact-section textarea {
+    background-color: var(--primary-black);
+    border: 1px solid var(--primary-purple);
+    padding: 15px;
+    border-radius: 5px;
+    color: var(--text-light);
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+.contact-section input:focus,
+.contact-section textarea:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.contact-section textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-section .button {
+    margin-top: 10px;
+    align-self: flex-end; /* Alinea el botón a la derecha en el formulario */
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-black);
+    color: var(--text-light);
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid var(--secondary-grey);
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        margin-bottom: 15px;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    header nav ul li {
+        margin: 5px 15px;
+    }
+
+    .hero h2 {
+        font-size: 2.5em;
+    }
+
+    .hero p {
+        font-size: 1.2em;
+    }
+
+    h2 {
+        font-size: 1.8em;
+    }
+
+    .vinyl-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+    }
+
+    .vinyl-card {
+        padding: 20px;
+    }
+
+    .search-bar-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #searchInput {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 2em;
+    }
+
+    .hero p {
+        font-size: 1em;
+    }
+
+    .button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .vinyl-card {
+        padding: 15px;
+    }
+
+    .vinyl-card h3 {
+        font-size: 1.3em;
+    }
+
+    .vinyl-card .price {
+        font-size: 1.2em;
+    }
+}
